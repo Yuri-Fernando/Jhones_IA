@@ -237,4 +237,3 @@ Atualizar Plotly: pip install --upgrade plotly
 Atual: Production Ready. Pipeline 5 camadas completo, interface Streamlit profissional, upload dinâmico de dados, auto-detecção de domínio, treinamento paralelo de modelos, SHAP explainability, relatório executivo.
 
 Próximo: Ajustes de threshold interativos, feature engineering customizável, comparação entre modelos.
-
