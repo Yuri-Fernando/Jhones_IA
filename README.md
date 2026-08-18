@@ -1,87 +1,443 @@
-# JhonesIA — Pipeline de Análise de Dados
+# JhonesIA — Automated Data Science & Machine Learning Pipeline
 
-**Status:** Production Ready | **Versão:** 1.0
+## Status
 
-Plataforma automatizada para diagnóstico, limpeza, preparação e modelagem de dados. Transforma dados brutos em modelos preditivos em 5 camadas bem definidas, com interface visual interativa e recomendações práticas.
+🟢 **Concluído — Versão 1.0**
 
----
+Plataforma automatizada para **diagnóstico, limpeza, preparação, modelagem e interpretação de dados**, estruturada em cinco camadas independentes e integradas.
 
-## O Que Faz
-
-JhonesIA executa um pipeline automático de 5 camadas:
-
-**Camada 1 — Diagnóstico**
-Analisa dados brutos para identificar problemas. Detecta valores ausentes, outliers, duplicatas e inconsistências. Gera relatório visual com estatísticas por coluna.
-
-**Camada 2 — Limpeza**
-Trata dados para análise. Imputa valores faltantes (média, mediana, KNN), normaliza escalas (Standard, MinMax, Robust) e codifica variáveis categóricas (OneHot, Label).
-
-**Camada 3 — Preparação**
-Engenharia de features automática. Detecta domínio (Crédito, Vendas, RH) e cria features relevantes. Seleciona as 20 features mais importantes por relevância estatística.
-
-**Camada 4 — Modelagem**
-Treina 5 modelos em paralelo: Regressão Linear/Logística, Random Forest, Gradient Boosting, XGBoost e LightGBM. Seleciona automaticamente o modelo com melhor score. Fornece métricas detalhadas e importância de features.
-
-**Camada 5 — Insights**
-Explica decisões do modelo via SHAP. Gera recomendações práticas baseadas em análise de features. Simula diferentes thresholds de decisão para otimização.
+O JhonesIA transforma dados tabulares em um fluxo completo de Machine Learning, combinando **Data Quality, Feature Engineering, Model Selection, Explainable AI e geração de insights** em uma interface interativa desenvolvida com Streamlit.
 
 ---
 
-## Como Usar
+## Sobre o Projeto
 
-**Dashboard Interativo (Recomendado)**
-```bash
+O JhonesIA foi desenvolvido para automatizar etapas recorrentes de projetos de **Data Science e Machine Learning**, reduzindo o trabalho manual envolvido na preparação dos dados e na comparação inicial de modelos.
+
+A arquitetura organiza o pipeline em cinco camadas:
+
+```text id="f8x8e7"
+Dados Brutos
+     ↓
+1. Diagnóstico
+     ↓
+2. Limpeza
+     ↓
+3. Preparação
+     ↓
+4. Modelagem
+     ↓
+5. Insights
+     ↓
+Modelo + Explicações + Recomendações
+```
+
+Cada camada possui responsabilidades próprias e pode ser executada ou evoluída de forma independente.
+
+---
+
+# Pipeline em 5 Camadas
+
+## 1. Diagnóstico
+
+Analisa os dados de entrada e identifica problemas de qualidade.
+
+### Funcionalidades
+
+* Detecção de valores ausentes;
+* Identificação de outliers;
+* Detecção de duplicatas;
+* Análise de tipos de dados;
+* Identificação de inconsistências;
+* Estatísticas descritivas;
+* Geração de relatório visual por coluna.
+
+---
+
+## 2. Limpeza
+
+Aplica transformações para preparar os dados para modelagem.
+
+### Tratamento de valores ausentes
+
+* Média;
+* Mediana;
+* KNN.
+
+### Normalização
+
+* StandardScaler;
+* MinMaxScaler;
+* RobustScaler.
+
+### Codificação categórica
+
+* OneHot Encoding;
+* Label Encoding.
+
+---
+
+## 3. Preparação
+
+Camada de **Feature Engineering** e preparação para treinamento.
+
+### Funcionalidades
+
+* Detecção automática de domínio;
+* Identificação de cenários como Crédito, Vendas e RH;
+* Criação de features específicas do domínio;
+* Seleção das features mais relevantes;
+* Seleção de até 20 features para modelagem;
+* Preparação do dataset final para treinamento.
+
+---
+
+## 4. Modelagem
+
+Executa múltiplos algoritmos e compara seus resultados.
+
+### Modelos disponíveis
+
+* Regressão Linear;
+* Regressão Logística;
+* Random Forest;
+* Gradient Boosting;
+* XGBoost;
+* LightGBM.
+
+O pipeline avalia os modelos e seleciona automaticamente aquele que apresenta o melhor desempenho segundo o critério utilizado.
+
+### Saídas
+
+* Métricas de performance;
+* Ranking de modelos;
+* Feature importance;
+* Modelo selecionado;
+* Resultados detalhados da execução.
+
+---
+
+## 5. Insights
+
+Transforma os resultados do modelo em informações interpretáveis.
+
+### Funcionalidades
+
+* Explicabilidade utilizando **SHAP**;
+* Importância global das features;
+* Interpretação das decisões;
+* Recomendações baseadas nos resultados;
+* Simulação de thresholds;
+* Relatório executivo.
+
+---
+
+# Interface
+
+O JhonesIA possui uma interface interativa em **Streamlit**, organizada em seis abas:
+
+| Aba             | Objetivo                                      |
+| --------------- | --------------------------------------------- |
+| **Diagnóstico** | Qualidade, tipos, valores ausentes e outliers |
+| **Limpeza**     | Transformações e comparação antes/depois      |
+| **Preparação**  | Features criadas e seleção final              |
+| **Modelagem**   | Performance e comparação dos modelos          |
+| **Insights**    | SHAP, interpretações e recomendações          |
+| **Resumo**      | Consolidação executiva dos resultados         |
+
+### Recursos da interface
+
+* Interface em português;
+* Upload dinâmico de arquivos CSV;
+* Seleção flexível da variável alvo;
+* Dados sintéticos para demonstração;
+* Detecção automática de domínio;
+* Execução automatizada do pipeline;
+* Visualizações interativas;
+* Relatório consolidado.
+
+---
+
+# Arquitetura Técnica
+
+A implementação segue um padrão **Service + Functions**.
+
+```text id="8s2w7l"
+Service
+  ↓
+Orquestração da camada
+  ↓
+Functions
+  ↓
+Processamento / Transformações
+  ↓
+Resultado estruturado
+  ↓
+Logs + Dados processados
+```
+
+### Service
+
+Responsável por:
+
+* Orquestrar a camada;
+* Controlar o fluxo de execução;
+* Coordenar as funções;
+* Consolidar resultados.
+
+### Functions
+
+Responsáveis pela implementação das operações:
+
+* Funções reutilizáveis;
+* Funções testáveis;
+* Processamento independente;
+* Tratamento de erros.
+
+### Princípios utilizados
+
+* Separação de responsabilidades;
+* Modularidade;
+* Reutilização;
+* Testabilidade;
+* Tratamento estruturado de erros;
+* Independência entre camadas.
+
+---
+
+# Arquitetura do Pipeline
+
+```text id="j79jhe"
+                   ┌──────────────────────┐
+                   │      CSV / Data      │
+                   └──────────┬───────────┘
+                              ↓
+                   ┌──────────────────────┐
+                   │  1. Diagnosis Layer  │
+                   │ Quality / Outliers   │
+                   └──────────┬───────────┘
+                              ↓
+                   ┌──────────────────────┐
+                   │  2. Cleaning Layer   │
+                   │ Imputation / Scaling │
+                   └──────────┬───────────┘
+                              ↓
+                   ┌──────────────────────┐
+                   │ 3. Preparation Layer │
+                   │ Feature Engineering  │
+                   └──────────┬───────────┘
+                              ↓
+                   ┌──────────────────────┐
+                   │  4. Modeling Layer   │
+                   │ Model Comparison     │
+                   └──────────┬───────────┘
+                              ↓
+                   ┌──────────────────────┐
+                   │   5. Insights Layer  │
+                   │ SHAP / Recommendations│
+                   └──────────┬───────────┘
+                              ↓
+                   ┌──────────────────────┐
+                   │   Dashboard / Report │
+                   └──────────────────────┘
+```
+
+---
+
+# Performance
+
+Resultados observados no cenário de teste descrito pelo projeto:
+
+| Etapa                            | Tempo aproximado |
+| -------------------------------- | ---------------: |
+| Pipeline completo — 1.000 linhas |         **20 s** |
+| Treinamento paralelo dos modelos |          **7 s** |
+| Computação SHAP                  |          **3 s** |
+| Carregamento do Streamlit        |        **< 2 s** |
+
+Os tempos dependem do tamanho e das características do dataset e do ambiente de execução.
+
+---
+
+# Exemplos de Uso
+
+## Análise de Risco de Crédito
+
+Exemplo de entrada:
+
+```text id="x2d7wr"
+age
+income
+credit_score
+loan_amount
+approval
+```
+
+Definição:
+
+```text id="4l3qkz"
+Target → approval
+Domain → CREDIT
+```
+
+O pipeline pode gerar features como:
+
+```text id="0q8c7m"
+debt_to_income
+loan_to_income
+credit_utilization
+```
+
+---
+
+## Previsão de Vendas
+
+Exemplo:
+
+```text id="3jk3po"
+product_price
+category
+month
+quantity_sold
+```
+
+Possíveis transformações:
+
+```text id="ggx1c8"
+price_bins
+revenue_per_product
+seasonal_indicators
+```
+
+---
+
+## Análise de Churn
+
+Exemplo:
+
+```text id="9j2iyz"
+salary
+department
+tenure
+churn
+```
+
+O pipeline pode detectar o domínio e analisar variáveis relevantes para a classificação.
+
+---
+
+# Como Executar
+
+## Requisitos
+
+* Python 3.10+
+* CPU compatível;
+* Aproximadamente 300 MB de RAM como referência mínima para o cenário descrito;
+* GPU não é necessária.
+
+---
+
+## Instalação
+
+```bash id="zqj9cg"
+pip install -r requirements.txt
+```
+
+Dependências principais:
+
+```text id="lvr0ta"
+pandas
+scikit-learn
+xgboost
+lightgbm
+shap
+streamlit
+plotly
+```
+
+---
+
+# Dashboard
+
+Executar:
+
+```bash id="a4rujt"
 streamlit run streamlit_app.py
 ```
-Abre interface em http://localhost:8501
 
-Fluxo: Upload CSV ou usar dados sintéticos > Selecionar coluna alvo > Executar Pipeline > Explorar 6 abas com resultados
+Acesse:
 
-**Teste Automatizado**
-```bash
+```text id="9ayr4j"
+http://localhost:8501
+```
+
+Fluxo:
+
+```text id="m0a1g6"
+Upload CSV
+   ↓
+Selecionar Target
+   ↓
+Executar Pipeline
+   ↓
+Diagnóstico
+   ↓
+Limpeza
+   ↓
+Preparação
+   ↓
+Modelagem
+   ↓
+Insights
+   ↓
+Resumo
+```
+
+---
+
+# Teste Automatizado
+
+Para executar o fluxo completo com dados de exemplo:
+
+```bash id="d9zg55"
 python test_jhonesia.py
 ```
-Executa pipeline completo com dados de exemplo em ~10 segundos.
 
-**Notebooks Jupyter**
-```bash
+O cenário de teste informado pelo projeto executa o pipeline completo em aproximadamente **10 segundos**, dependendo do ambiente.
+
+---
+
+# Jupyter Notebooks
+
+O projeto também disponibiliza notebooks para explorar individualmente cada etapa:
+
+```bash id="d0c7y7"
 jupyter notebook notebooks/00_quick_start.ipynb
 ```
-Exploração interativa de cada camada com dados sintéticos.
 
----
+### Notebooks
 
-## Interface Atual
-
-Seis abas interativas no Streamlit:
-
-Diagnóstico: Análise de qualidade dos dados (valores ausentes, outliers, tipos)
-Limpeza: Transformações aplicadas e comparação antes/depois
-Preparação: Features criadas, domínio detectado, seleção final
-Modelagem: Performance dos 5 modelos, top 10 features mais importantes, métricas
-Insights: Recomendações práticas, análise SHAP, interpretações
-Resumo: Relatório executivo com todos os resultados
-
-Recursos:
-- Interface 100% em português
-- Gráficos interativos com Plotly
-- Upload dinâmico de CSV
-- Seleção flexível de coluna alvo
-- Dados sintéticos para demo
-- Auto-detecção de domínio
-- Execução paralela de modelos
-- Relatório completo
-
----
-
-## Estrutura do Projeto
-
+```text id="9y5m08"
+notebooks/
+├── 00_quick_start.ipynb
+├── 01_diagnosis_layer.ipynb
+├── 02_cleaning.ipynb
+├── 03_preparation.ipynb
+├── 04_modeling.ipynb
+└── 05_insights.ipynb
 ```
+
+---
+
+# Estrutura do Projeto
+
+```text id="4ix8nw"
 jhonesia/
-├── streamlit_app.py              # Dashboard principal
-├── test_jhonesia.py              # Teste automatizado
-├── README.md                      # Este arquivo
-├── requirements.txt               # Dependências
+│
+├── streamlit_app.py
+├── test_jhonesia.py
+├── README.md
+├── requirements.txt
 │
 ├── notebooks/
 │   ├── 00_quick_start.ipynb
@@ -92,148 +448,232 @@ jhonesia/
 │   └── 05_insights.ipynb
 │
 └── app/
-    ├── layers/                    # 5 camadas implementadas
+    ├── layers/
     │   ├── diagnosis/
     │   ├── cleaning/
     │   ├── preparation/
     │   ├── modeling/
     │   └── insights/
+    │
     └── utils/
 ```
 
 ---
 
-## Requisitos
+# Stack Tecnológica
 
-Python 3.10 ou superior
-RAM: 300MB mínimo
-Processador: CPU (sem GPU necessária)
+| Categoria            | Tecnologias        |
+| -------------------- | ------------------ |
+| Linguagem            | Python 3.10+       |
+| Manipulação de dados | Pandas             |
+| Machine Learning     | scikit-learn       |
+| Gradient Boosting    | XGBoost · LightGBM |
+| Explainable AI       | SHAP               |
+| Visualização         | Plotly             |
+| Dashboard            | Streamlit          |
+| Experimentação       | Jupyter            |
+| Testes               | Python Test Script |
 
-Instalar dependências:
-```bash
+---
+
+# O que este projeto demonstra
+
+* Construção de pipelines end-to-end de Data Science;
+* Data Quality e diagnóstico automatizado;
+* Tratamento e preparação de dados;
+* Feature Engineering;
+* Seleção automática de modelos;
+* Comparação de algoritmos;
+* Machine Learning supervisionado;
+* Explainable AI com SHAP;
+* Geração automatizada de insights;
+* Desenvolvimento de aplicações analíticas com Streamlit;
+* Arquitetura modular;
+* Separação de responsabilidades;
+* Automação de workflows de Machine Learning.
+
+---
+
+# Limitações da Versão 1.0
+
+* A detecção automática de domínio depende das regras implementadas;
+* Estratégias de Feature Engineering ainda são baseadas em regras pré-definidas;
+* A seleção automática de modelos utiliza o critério definido pelo pipeline;
+* A versão atual não implementa tuning avançado automatizado;
+* Monitoramento contínuo de modelos ainda não faz parte da versão atual;
+* APIs e deployment automatizado permanecem como extensões.
+
+---
+
+# Melhorias Futuras
+
+## Thresholds Interativos
+
+* Sliders para ajuste em tempo real;
+* Comparação Precision / Recall / F1;
+* Download das novas predições.
+
+## Feature Engineering Customizável
+
+* Criação e remoção de features;
+* Heatmaps de correlação;
+* Seleção de estratégias de feature selection.
+
+## Comparação de Modelos
+
+* Matrizes de confusão;
+* Curvas ROC e PR;
+* Comparação lado a lado;
+* Exportação dos resultados.
+
+## Tratamento Avançado
+
+* Visualização dos outliers;
+* Escolha da estratégia de tratamento;
+* Comparação de métodos de imputação;
+* Preview antes/depois.
+
+## Validação Cruzada
+
+* K-Fold;
+* Stratified K-Fold;
+* Time Series Split;
+* Análise de estabilidade.
+
+## Explainable AI
+
+* SHAP Summary;
+* Partial Dependence;
+* Interações entre features;
+* Exportação das visualizações.
+
+## Export e Deployment
+
+* Salvamento de modelos;
+* ONNX;
+* Script de inferência;
+* API FastAPI;
+* Docker.
+
+## AutoML
+
+* Optuna;
+* Ray Tune;
+* Ensemble;
+* RFE;
+* SelectKBest;
+* Class imbalance handling.
+
+## Monitoramento
+
+* MLflow;
+* Versionamento de experimentos;
+* Histórico de execuções;
+* Comparação entre runs;
+* Alertas de degradação.
+
+## Séries Temporais
+
+* Detecção automática de dados temporais;
+* Lag features;
+* Rolling windows;
+* Split temporal.
+
+---
+
+# Troubleshooting
+
+### Porta 8501 em uso
+
+```bash id="m6u0g1"
+streamlit run streamlit_app.py --server.port 8502
+```
+
+### CSV não carrega
+
+Verifique:
+
+* encoding;
+* separador;
+* formato do arquivo.
+
+Exemplos comuns:
+
+```text
+UTF-8
+,
+;
+```
+
+### `ModuleNotFoundError`
+
+Execute a aplicação a partir da raiz:
+
+```bash id="s5z9tq"
+cd jhonesia
+```
+
+E reinstale as dependências:
+
+```bash id="avk1s3"
 pip install -r requirements.txt
 ```
 
-Dependências principais: pandas, scikit-learn, xgboost, lightgbm, shap, streamlit, plotly
+### Streamlit lenta
+
+* Reduza o tamanho do dataset;
+* Evite datasets desnecessariamente grandes;
+* Verifique memória disponível.
+
+### Gráficos não aparecem
+
+Atualize o Plotly:
+
+```bash id="4xqjce"
+pip install --upgrade plotly
+```
 
 ---
 
-## Performance
+# Status do Projeto
 
-Full pipeline (1000 linhas): 20 segundos
-Treinamento paralelo (5 modelos): 7 segundos
-Computação SHAP: 3 segundos
-Carregamento Streamlit: Menos de 2 segundos
+🟢 **Concluído — Versão 1.0**
 
----
+A versão atual possui:
 
-## Funcionalidades Planejadas
+* ✅ Pipeline completo em 5 camadas;
+* ✅ Dashboard interativo em Streamlit;
+* ✅ Upload dinâmico de CSV;
+* ✅ Seleção flexível da variável alvo;
+* ✅ Diagnóstico automatizado;
+* ✅ Limpeza e preparação;
+* ✅ Feature Engineering;
+* ✅ Treinamento e comparação de modelos;
+* ✅ SHAP Explainability;
+* ✅ Auto-detecção de domínio;
+* ✅ Geração de insights;
+* ✅ Relatório executivo;
+* ✅ Teste automatizado;
+* ✅ Notebooks de exploração.
 
-**Próximas Versões**
+### Próxima evolução
 
-Ajuste de Thresholds Interativo
-Sliders para ajustar threshold de decisão em tempo real. Visualizar impacto imediato em métricas (Precision, Recall, F1). Download de predições com novo threshold.
+A evolução planejada está concentrada em:
 
-Feature Engineering Customizável
-Interface para criar, remover ou modificar features. Visualizar correlações entre variáveis em heatmap interativo. Ajustar estratégia de seleção (top N features).
-
-Comparação Entre Modelos
-Análise lado-a-lado de múltiplos modelos. Matrizes de confusão, curvas ROC e PR. Download de relatório comparativo.
-
-Tratamento Avançado de Dados
-Visualizar outliers detectados e escolher estratégia (remover, manter, transformar). Testar diferentes métodos de imputação. Preview antes/depois das transformações.
-
-Validação Cruzada
-Escolher estratégia (K-fold, Stratified, Time series). Visualizar estabilidade do modelo. Gráficos de score por fold com intervalos de confiança.
-
-Feature Importance Avançada
-SHAP summary plots e partial dependence plots. Análise de interações entre features. Exportar gráficos em diferentes formatos.
-
-Export e Deployment
-Salvar modelo treinado (pickle, ONNX). Gerar script Python para fazer predições. API FastAPI pronta. Dockerfile para containerização.
-
-AutoML
-Tuning automático de hiperparâmetros (Optuna, Ray Tune). Ensemble de múltiplos modelos. Feature selection automática (RFE, SelectKBest). Tratamento de class imbalance.
-
-Monitoramento
-MLflow para versionamento de experimentos. Histórico de execuções. Alertas de performance degradation. Comparação entre runs.
-
-Séries Temporais
-Detecção automática de dados temporais. Features de lag e rolling windows. Train-test split temporalmente consistente.
+* Ajuste interativo de thresholds;
+* Feature Engineering configurável;
+* Validação cruzada;
+* Tuning automatizado;
+* Exportação e deployment;
+* Monitoramento com MLflow;
+* Suporte a séries temporais.
 
 ---
 
-## Exemplos de Uso
+# Autor
 
-Análise de Risco de Crédito
-Enviar CSV com dados de clientes (age, income, credit_score, loan_amount, approval)
-Selecionar "approval" como alvo
-JhonesIA detecta domínio CREDIT e cria features: debt_to_income, loan_to_income, credit_utilization
-Modelo selecionado: LightGBM (melhor score)
-Insights: "Income é o preditor principal. Recomenda-se threshold 0.65 para reduzir risco"
+**Yuri Fernando Dubbern**
 
-Previsão de Vendas
-Enviar dados de vendas (product_price, category, month, quantity_sold)
-Selecionar quantidade_vendida como alvo
-Regressão detectada automaticamente
-Features criadas: price_bins, revenue_per_product, seasonal_indicators
-Resultado: Random Forest com R² = 0.87
+AI/ML Engineer · Data Science · Machine Learning · Data Engineering · Intelligent Automation
 
-Previsão de Churn
-Enviar dados de funcionários (salary, department, tenure, churn)
-Selecionar churn como alvo
-Domain detection: HR
-Top 3 preditores: tenure, salary, department
-Accuracy: 89%
-
----
-
-## Arquitectura Técnica
-
-As 5 camadas seguem um padrão Service + Functions:
-
-Service (orquestrador): Controla fluxo da camada, coordena funções
-Functions (implementação): Funções puras, testáveis, reutilizáveis
-Resultado: Dict estruturado com dados processados + log de operações
-
-Cada camada:
-- É independente e testável
-- Pode ser substituída sem afetar outras
-- Segue convenções de código consistentes
-- Implementa tratamento de erro robusto
-
----
-
-## Troubleshooting
-
-Port 8501 em uso
-Alterar porta: streamlit run streamlit_app.py --server.port 8502
-
-CSV não carrega
-Verificar encoding (UTF-8), separador (vírgula ou ponto-e-vírgula)
-
-Erro "ModuleNotFoundError"
-Executar do diretório raiz: cd jhonesia/
-
-Streamlit lenta
-Reduzir tamanho do CSV ou aumentar RAM disponível
-
-Gráficos não aparecem
-Atualizar Plotly: pip install --upgrade plotly
-
----
-
-## Próximos Passos
-
-1. Executar: streamlit run streamlit_app.py
-2. Testar com dados próprios ou dados sintéticos
-3. Explorar as 6 abas de análise
-4. Para desenvolvimento, explorar estrutura em app/layers/
-
----
-
-## Status
-
-Atual: Production Ready. Pipeline 5 camadas completo, interface Streamlit profissional, upload dinâmico de dados, auto-detecção de domínio, treinamento paralelo de modelos, SHAP explainability, relatório executivo.
-
-Próximo: Ajustes de threshold interativos, feature engineering customizável, comparação entre modelos.
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
