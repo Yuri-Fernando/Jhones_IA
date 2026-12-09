@@ -1,4 +1,8 @@
-# JhonesIA — Automated Data Science & Machine Learning Pipeline
+# 🤖 JhonesIA — pipeline automatizado de Data Science e Machine Learning, do CSV bruto ao modelo explicado
+
+### Python · pandas · scikit-learn · XGBoost · LightGBM · SHAP · Streamlit · Plotly · Jupyter
+
+![versão](https://img.shields.io/badge/vers%C3%A3o-v1.0-4a5563) ![license](https://img.shields.io/badge/license-n%C3%A3o%20definida-4a5563)
 
 ## Status
 
@@ -10,13 +14,13 @@ O JhonesIA transforma dados tabulares em um fluxo completo de Machine Learning, 
 
 ---
 
-## Sobre o Projeto
+## Descrição / Contexto
 
 O JhonesIA foi desenvolvido para automatizar etapas recorrentes de projetos de **Data Science e Machine Learning**, reduzindo o trabalho manual envolvido na preparação dos dados e na comparação inicial de modelos.
 
 A arquitetura organiza o pipeline em cinco camadas:
 
-```text id="f8x8e7"
+```text
 Dados Brutos
      ↓
 1. Diagnóstico
@@ -36,13 +40,13 @@ Cada camada possui responsabilidades próprias e pode ser executada ou evoluída
 
 ---
 
-# Pipeline em 5 Camadas
+## ⚙️ Funcionamento — Pipeline em 5 Camadas
 
-## 1. Diagnóstico
+### 1. Diagnóstico
 
 Analisa os dados de entrada e identifica problemas de qualidade.
 
-### Funcionalidades
+#### Funcionalidades
 
 * Detecção de valores ausentes;
 * Identificação de outliers;
@@ -54,34 +58,34 @@ Analisa os dados de entrada e identifica problemas de qualidade.
 
 ---
 
-## 2. Limpeza
+### 2. Limpeza
 
 Aplica transformações para preparar os dados para modelagem.
 
-### Tratamento de valores ausentes
+#### Tratamento de valores ausentes
 
 * Média;
 * Mediana;
 * KNN.
 
-### Normalização
+#### Normalização
 
 * StandardScaler;
 * MinMaxScaler;
 * RobustScaler.
 
-### Codificação categórica
+#### Codificação categórica
 
 * OneHot Encoding;
 * Label Encoding.
 
 ---
 
-## 3. Preparação
+### 3. Preparação
 
 Camada de **Feature Engineering** e preparação para treinamento.
 
-### Funcionalidades
+#### Funcionalidades
 
 * Detecção automática de domínio;
 * Identificação de cenários como Crédito, Vendas e RH;
@@ -92,11 +96,11 @@ Camada de **Feature Engineering** e preparação para treinamento.
 
 ---
 
-## 4. Modelagem
+### 4. Modelagem
 
 Executa múltiplos algoritmos e compara seus resultados.
 
-### Modelos disponíveis
+#### Modelos disponíveis
 
 * Regressão Linear;
 * Regressão Logística;
@@ -107,7 +111,7 @@ Executa múltiplos algoritmos e compara seus resultados.
 
 O pipeline avalia os modelos e seleciona automaticamente aquele que apresenta o melhor desempenho segundo o critério utilizado.
 
-### Saídas
+#### Saídas
 
 * Métricas de performance;
 * Ranking de modelos;
@@ -117,11 +121,11 @@ O pipeline avalia os modelos e seleciona automaticamente aquele que apresenta o 
 
 ---
 
-## 5. Insights
+### 5. Insights
 
 Transforma os resultados do modelo em informações interpretáveis.
 
-### Funcionalidades
+#### Funcionalidades
 
 * Explicabilidade utilizando **SHAP**;
 * Importância global das features;
@@ -132,7 +136,7 @@ Transforma os resultados do modelo em informações interpretáveis.
 
 ---
 
-# Interface
+## Interface
 
 O JhonesIA possui uma interface interativa em **Streamlit**, organizada em seis abas:
 
@@ -145,7 +149,7 @@ O JhonesIA possui uma interface interativa em **Streamlit**, organizada em seis 
 | **Insights**    | SHAP, interpretações e recomendações          |
 | **Resumo**      | Consolidação executiva dos resultados         |
 
-### Recursos da interface
+#### Recursos da interface
 
 * Interface em português;
 * Upload dinâmico de arquivos CSV;
@@ -158,11 +162,11 @@ O JhonesIA possui uma interface interativa em **Streamlit**, organizada em seis 
 
 ---
 
-# Arquitetura Técnica
+## 🏗️ Arquitetura Técnica
 
 A implementação segue um padrão **Service + Functions**.
 
-```text id="8s2w7l"
+```text
 Service
   ↓
 Orquestração da camada
@@ -176,7 +180,7 @@ Resultado estruturado
 Logs + Dados processados
 ```
 
-### Service
+#### Service
 
 Responsável por:
 
@@ -185,7 +189,7 @@ Responsável por:
 * Coordenar as funções;
 * Consolidar resultados.
 
-### Functions
+#### Functions
 
 Responsáveis pela implementação das operações:
 
@@ -194,7 +198,7 @@ Responsáveis pela implementação das operações:
 * Processamento independente;
 * Tratamento de erros.
 
-### Princípios utilizados
+#### Princípios utilizados
 
 * Separação de responsabilidades;
 * Modularidade;
@@ -205,9 +209,9 @@ Responsáveis pela implementação das operações:
 
 ---
 
-# Arquitetura do Pipeline
+## Arquitetura do Pipeline
 
-```text id="j79jhe"
+```text
                    ┌──────────────────────┐
                    │      CSV / Data      │
                    └──────────┬───────────┘
@@ -244,7 +248,7 @@ Responsáveis pela implementação das operações:
 
 ---
 
-# Performance
+## 📊 Resultados — Performance
 
 Resultados observados no cenário de teste descrito pelo projeto:
 
@@ -259,13 +263,13 @@ Os tempos dependem do tamanho e das características do dataset e do ambiente de
 
 ---
 
-# Exemplos de Uso
+## 🚀 Aplicações — Exemplos de Uso
 
-## Análise de Risco de Crédito
+### Análise de Risco de Crédito
 
 Exemplo de entrada:
 
-```text id="x2d7wr"
+```text
 age
 income
 credit_score
@@ -275,14 +279,14 @@ approval
 
 Definição:
 
-```text id="4l3qkz"
+```text
 Target → approval
 Domain → CREDIT
 ```
 
 O pipeline pode gerar features como:
 
-```text id="0q8c7m"
+```text
 debt_to_income
 loan_to_income
 credit_utilization
@@ -290,11 +294,11 @@ credit_utilization
 
 ---
 
-## Previsão de Vendas
+### Previsão de Vendas
 
 Exemplo:
 
-```text id="3jk3po"
+```text
 product_price
 category
 month
@@ -303,7 +307,7 @@ quantity_sold
 
 Possíveis transformações:
 
-```text id="ggx1c8"
+```text
 price_bins
 revenue_per_product
 seasonal_indicators
@@ -311,11 +315,11 @@ seasonal_indicators
 
 ---
 
-## Análise de Churn
+### Análise de Churn
 
 Exemplo:
 
-```text id="9j2iyz"
+```text
 salary
 department
 tenure
@@ -326,9 +330,9 @@ O pipeline pode detectar o domínio e analisar variáveis relevantes para a clas
 
 ---
 
-# Como Executar
+## ▶️ Como rodar localmente
 
-## Requisitos
+### Requisitos
 
 * Python 3.10+
 * CPU compatível;
@@ -337,15 +341,15 @@ O pipeline pode detectar o domínio e analisar variáveis relevantes para a clas
 
 ---
 
-## Instalação
+### Instalação
 
-```bash id="zqj9cg"
+```bash
 pip install -r requirements.txt
 ```
 
-Dependências principais:
+O `requirements.txt` versionado inclui também FastAPI, uvicorn, pydantic, CatBoost, matplotlib, seaborn, ydata-profiling, missingno, anthropic e python-dotenv. Dependências principais:
 
-```text id="lvr0ta"
+```text
 pandas
 scikit-learn
 xgboost
@@ -357,23 +361,23 @@ plotly
 
 ---
 
-# Dashboard
+## Dashboard
 
 Executar:
 
-```bash id="a4rujt"
+```bash
 streamlit run streamlit_app.py
 ```
 
 Acesse:
 
-```text id="9ayr4j"
+```text
 http://localhost:8501
 ```
 
 Fluxo:
 
-```text id="m0a1g6"
+```text
 Upload CSV
    ↓
 Selecionar Target
@@ -395,11 +399,11 @@ Resumo
 
 ---
 
-# Teste Automatizado
+## Teste Automatizado
 
 Para executar o fluxo completo com dados de exemplo:
 
-```bash id="d9zg55"
+```bash
 python test_jhonesia.py
 ```
 
@@ -407,17 +411,17 @@ O cenário de teste informado pelo projeto executa o pipeline completo em aproxi
 
 ---
 
-# Jupyter Notebooks
+## Jupyter Notebooks
 
 O projeto também disponibiliza notebooks para explorar individualmente cada etapa:
 
-```bash id="d0c7y7"
+```bash
 jupyter notebook notebooks/00_quick_start.ipynb
 ```
 
-### Notebooks
+#### Notebooks
 
-```text id="9y5m08"
+```text
 notebooks/
 ├── 00_quick_start.ipynb
 ├── 01_diagnosis_layer.ipynb
@@ -429,9 +433,9 @@ notebooks/
 
 ---
 
-# Estrutura do Projeto
+## 📁 Estrutura do repositório
 
-```text id="4ix8nw"
+```text
 jhonesia/
 │
 ├── streamlit_app.py
@@ -458,9 +462,29 @@ jhonesia/
     └── utils/
 ```
 
+Detalhe real do pacote `app/` (cada camada segue o padrão `service.py` + `functions/`):
+
+```text
+app/
+├── main.py · config.py
+├── api/                 # pacote reservado para a API (vazio além de __init__.py)
+├── core/data_processor.py
+├── llm/explainers.py
+├── layers/
+│   ├── diagnosis/functions/     # missing.py, outliers.py, profiling.py, schema_check.py
+│   ├── cleaning/functions/      # encoding.py, imputation.py, scaling.py
+│   ├── preparation/functions/   # detect_domain.py, feature_engineering.py, feature_selection.py
+│   ├── modeling/functions/      # train_models.py, evaluate.py
+│   └── insights/functions/      # shap_values.py, recommendations.py, threshold_simulation.py
+├── storage/datasets/credit_risk_dataset.csv
+└── utils/               # constants.py, helpers.py, logger.py
+```
+
+Também versionado na raiz: `Gravando 2026-04-27 181908.mp4` (gravação de demonstração, ver Evidências).
+
 ---
 
-# Stack Tecnológica
+## 🛠️ Tecnologias
 
 | Categoria            | Tecnologias        |
 | -------------------- | ------------------ |
@@ -476,7 +500,7 @@ jhonesia/
 
 ---
 
-# O que este projeto demonstra
+## O que este projeto demonstra
 
 * Construção de pipelines end-to-end de Data Science;
 * Data Quality e diagnóstico automatizado;
@@ -494,7 +518,7 @@ jhonesia/
 
 ---
 
-# Limitações da Versão 1.0
+## ⚠️ Limitações da Versão 1.0
 
 * A detecção automática de domínio depende das regras implementadas;
 * Estratégias de Feature Engineering ainda são baseadas em regras pré-definidas;
@@ -505,49 +529,61 @@ jhonesia/
 
 ---
 
-# Melhorias Futuras
+## 🖼️ Evidências
 
-## Thresholds Interativos
+🎥 [Gravação de demonstração da interface (`Gravando 2026-04-27 181908.mp4`)](Gravando%202026-04-27%20181908.mp4)
+
+---
+
+## 🗺️ Roadmap
+
+**v1.0 — Pipeline em 5 camadas + Streamlit** ✅ Concluída — diagnóstico, limpeza, preparação, modelagem e insights, com `test_jhonesia.py` e notebooks.
+
+**v1.x — Próxima evolução** ⏳ Planejada — thresholds interativos, feature engineering configurável, validação cruzada, tuning, exportação/deployment, MLflow e séries temporais (detalhe abaixo).
+
+### 🔮 Melhorias Futuras
+
+### Thresholds Interativos
 
 * Sliders para ajuste em tempo real;
 * Comparação Precision / Recall / F1;
 * Download das novas predições.
 
-## Feature Engineering Customizável
+### Feature Engineering Customizável
 
 * Criação e remoção de features;
 * Heatmaps de correlação;
 * Seleção de estratégias de feature selection.
 
-## Comparação de Modelos
+### Comparação de Modelos
 
 * Matrizes de confusão;
 * Curvas ROC e PR;
 * Comparação lado a lado;
 * Exportação dos resultados.
 
-## Tratamento Avançado
+### Tratamento Avançado
 
 * Visualização dos outliers;
 * Escolha da estratégia de tratamento;
 * Comparação de métodos de imputação;
 * Preview antes/depois.
 
-## Validação Cruzada
+### Validação Cruzada
 
 * K-Fold;
 * Stratified K-Fold;
 * Time Series Split;
 * Análise de estabilidade.
 
-## Explainable AI
+### Explainable AI
 
 * SHAP Summary;
 * Partial Dependence;
 * Interações entre features;
 * Exportação das visualizações.
 
-## Export e Deployment
+### Export e Deployment
 
 * Salvamento de modelos;
 * ONNX;
@@ -555,7 +591,7 @@ jhonesia/
 * API FastAPI;
 * Docker.
 
-## AutoML
+### AutoML
 
 * Optuna;
 * Ray Tune;
@@ -564,7 +600,7 @@ jhonesia/
 * SelectKBest;
 * Class imbalance handling.
 
-## Monitoramento
+### Monitoramento
 
 * MLflow;
 * Versionamento de experimentos;
@@ -572,7 +608,7 @@ jhonesia/
 * Comparação entre runs;
 * Alertas de degradação.
 
-## Séries Temporais
+### Séries Temporais
 
 * Detecção automática de dados temporais;
 * Lag features;
@@ -581,15 +617,15 @@ jhonesia/
 
 ---
 
-# Troubleshooting
+## Troubleshooting
 
-### Porta 8501 em uso
+#### Porta 8501 em uso
 
-```bash id="m6u0g1"
+```bash
 streamlit run streamlit_app.py --server.port 8502
 ```
 
-### CSV não carrega
+#### CSV não carrega
 
 Verifique:
 
@@ -605,37 +641,37 @@ UTF-8
 ;
 ```
 
-### `ModuleNotFoundError`
+#### `ModuleNotFoundError`
 
 Execute a aplicação a partir da raiz:
 
-```bash id="s5z9tq"
+```bash
 cd jhonesia
 ```
 
 E reinstale as dependências:
 
-```bash id="avk1s3"
+```bash
 pip install -r requirements.txt
 ```
 
-### Streamlit lenta
+#### Streamlit lenta
 
 * Reduza o tamanho do dataset;
 * Evite datasets desnecessariamente grandes;
 * Verifique memória disponível.
 
-### Gráficos não aparecem
+#### Gráficos não aparecem
 
 Atualize o Plotly:
 
-```bash id="4xqjce"
+```bash
 pip install --upgrade plotly
 ```
 
 ---
 
-# Status do Projeto
+## Status
 
 🟢 **Concluído — Versão 1.0**
 
@@ -656,7 +692,7 @@ A versão atual possui:
 * ✅ Teste automatizado;
 * ✅ Notebooks de exploração.
 
-### Próxima evolução
+#### Próxima evolução
 
 A evolução planejada está concentrada em:
 
@@ -670,10 +706,17 @@ A evolução planejada está concentrada em:
 
 ---
 
-# Autor
+## 🤖 Autor
 
 **Yuri Fernando Dubbern**
 
-AI/ML Engineer · Data Science · Machine Learning · Data Engineering · Intelligent Automation
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
 
 [LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
+---
+
+## Licença
+
+Sem licença definida no repositório; todos os direitos reservados ao autor.
