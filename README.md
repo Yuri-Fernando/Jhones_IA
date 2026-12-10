@@ -20,20 +20,16 @@ O JhonesIA foi desenvolvido para automatizar etapas recorrentes de projetos de *
 
 A arquitetura organiza o pipeline em cinco camadas:
 
-```text
-Dados Brutos
-     ↓
-1. Diagnóstico
-     ↓
-2. Limpeza
-     ↓
-3. Preparação
-     ↓
-4. Modelagem
-     ↓
-5. Insights
-     ↓
-Modelo + Explicações + Recomendações
+```mermaid
+flowchart TB
+    n1["Dados Brutos"]
+    n2["1. Diagnóstico"]
+    n3["2. Limpeza"]
+    n4["3. Preparação"]
+    n5["4. Modelagem"]
+    n6["5. Insights"]
+    n7["Modelo + Explicações + Recomendações"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
 ```
 
 Cada camada possui responsabilidades próprias e pode ser executada ou evoluída de forma independente.
@@ -166,18 +162,15 @@ O JhonesIA possui uma interface interativa em **Streamlit**, organizada em seis 
 
 A implementação segue um padrão **Service + Functions**.
 
-```text
-Service
-  ↓
-Orquestração da camada
-  ↓
-Functions
-  ↓
-Processamento / Transformações
-  ↓
-Resultado estruturado
-  ↓
-Logs + Dados processados
+```mermaid
+flowchart TB
+    n1["Service"]
+    n2["Orquestração da camada"]
+    n3["Functions"]
+    n4["Processamento / Transformações"]
+    n5["Resultado estruturado"]
+    n6["Logs + Dados processados"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6
 ```
 
 #### Service
@@ -211,39 +204,16 @@ Responsáveis pela implementação das operações:
 
 ## Arquitetura do Pipeline
 
-```text
-                   ┌──────────────────────┐
-                   │      CSV / Data      │
-                   └──────────┬───────────┘
-                              ↓
-                   ┌──────────────────────┐
-                   │  1. Diagnosis Layer  │
-                   │ Quality / Outliers   │
-                   └──────────┬───────────┘
-                              ↓
-                   ┌──────────────────────┐
-                   │  2. Cleaning Layer   │
-                   │ Imputation / Scaling │
-                   └──────────┬───────────┘
-                              ↓
-                   ┌──────────────────────┐
-                   │ 3. Preparation Layer │
-                   │ Feature Engineering  │
-                   └──────────┬───────────┘
-                              ↓
-                   ┌──────────────────────┐
-                   │  4. Modeling Layer   │
-                   │ Model Comparison     │
-                   └──────────┬───────────┘
-                              ↓
-                   ┌──────────────────────┐
-                   │   5. Insights Layer  │
-                   │ SHAP / Recommendations│
-                   └──────────┬───────────┘
-                              ↓
-                   ┌──────────────────────┐
-                   │   Dashboard / Report │
-                   └──────────────────────┘
+```mermaid
+flowchart TB
+    n1["CSV / Data"]
+    n2["1. Diagnosis Layer Quality / Outliers"]
+    n3["2. Cleaning Layer Imputation / Scaling"]
+    n4["3. Preparation Layer Feature Engineering"]
+    n5["4. Modeling Layer Model Comparison"]
+    n6["5. Insights Layer SHAP / Recommendations"]
+    n7["Dashboard / Report"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7
 ```
 
 ---
@@ -377,24 +347,18 @@ http://localhost:8501
 
 Fluxo:
 
-```text
-Upload CSV
-   ↓
-Selecionar Target
-   ↓
-Executar Pipeline
-   ↓
-Diagnóstico
-   ↓
-Limpeza
-   ↓
-Preparação
-   ↓
-Modelagem
-   ↓
-Insights
-   ↓
-Resumo
+```mermaid
+flowchart TB
+    n1["Upload CSV"]
+    n2["Selecionar Target"]
+    n3["Executar Pipeline"]
+    n4["Diagnóstico"]
+    n5["Limpeza"]
+    n6["Preparação"]
+    n7["Modelagem"]
+    n8["Insights"]
+    n9["Resumo"]
+    n1 --> n2 --> n3 --> n4 --> n5 --> n6 --> n7 --> n8 --> n9
 ```
 
 ---
