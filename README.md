@@ -435,11 +435,11 @@ app/
 ├── core/data_processor.py
 ├── llm/explainers.py
 ├── layers/
-│   ├── diagnosis/functions/     # missing.py, outliers.py, profiling.py, schema_check.py
+│   ├── diagnosis/functions/     # missing, outliers, profiling, schema
 │   ├── cleaning/functions/      # encoding.py, imputation.py, scaling.py
-│   ├── preparation/functions/   # detect_domain.py, feature_engineering.py, feature_selection.py
+│   ├── preparation/functions/   # domínio, features, seleção
 │   ├── modeling/functions/      # train_models.py, evaluate.py
-│   └── insights/functions/      # shap_values.py, recommendations.py, threshold_simulation.py
+│   └── insights/functions/      # SHAP, recomendações, limiares
 ├── storage/datasets/credit_risk_dataset.csv
 └── utils/               # constants.py, helpers.py, logger.py
 ```
